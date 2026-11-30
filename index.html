@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fbfaf7">
+<title>Cnote</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<main id="home" class="screen"></main>
+<section id="editor" class="screen" hidden>
+  <header id="bar"></header>
+  <div id="scroller"><div id="pages"></div></div>
+</section>
+<div id="layer"></div>
+<div id="eraser" hidden></div>
+<div id="busy" hidden><div class="busybox"><span class="spin"></span><span id="busytext"></span></div></div>
+<div id="toast" hidden></div>
+<input type="file" id="pickPdf" accept="application/pdf" multiple hidden>
+<input type="file" id="pickHeft" hidden>
+<script src="lib/perfect-freehand.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/fontkit.umd.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script src="app.js"></script>
+<script src="sync.js"></script>
+<script>window.CnoteStart();</script>
+<script>if ('serviceWorker' in navigator && !window.Android && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
